@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind simple project</title>
+
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/slick.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
+  
+
+<!-- Preloader -->
+<!-- Preloader -->
+<div id="preloader" class="fixed inset-0 bg-gray-600 dark:bg-gray-900 z-[9999] flex items-center justify-center transition-opacity duration-1000">
+  <div class="relative w-16 h-16">
+    <div class="absolute inset-0 border-4 border-red-500 border-t-transparent rounded-full animate-spin-slow shadow-xl"></div>
+    <div class="absolute inset-2 bg-red-500 rounded-full animate-pulse opacity-70 blur-md"></div>
+    <div class="absolute inset-3 bg-red-500 rounded-full animate-ping opacity-60"></div>
+  </div>
+</div>
+
+
+
+
+<!-- ----navbar-- -->
+   <nav id="navbar" class="navbar dark:text-white backdrop-blur-md  px-4 fixed w-full z-50 transition-colors duration-500">
+
+      <div
+        class="container mx-auto flex flex-wrap items-center justify-between py-2"
+      >
+        <div class="flex-1">
+          <a
+            href="#"
+            class="text-3xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-pink-500 to-red-500 animate-logo hover:scale-110 transition-all duration-500 ease-in-out select-none uppercase"
+          >
+            shipu<sub class="text-xs align-sub">-ts</sub>
+          </a>
+        </div>
+
+
+        <button
+          id="menu-toggle"
+          class="btn bg-red-400 text-white shadow-xl hover:bg-red-500 btn-square btn-ghost text-2xl md:hidden"
+          aria-label="Toggle menu"
+        >
+          <span id="menu-open-icon">☰</span>
+          <span id="menu-close-icon" class="hidden">✕</span>
+        </button>
+
+     
+        <div
+          id="menu"
+          class="w-full md:w-auto md:flex md:items-center md:gap-6"
+        >
+     
+          <ul
+            class=" flex flex-col md:flex-row gap-5 md:space-x-6 space-y-2 md:space-y-0 flex-1 capitalize border-t-2 mt-5 sm:mt-0 sm:border-t-0"
+          >
+            <li><a href="index.html" class="nav-link text-[18px]">Home</a></li>
+            <li>
+              <a href="product.html" class="nav-link text-[18px]">Product</a>
+            </li>
+            <li><a href="about.html" class="nav-link text-[18px]">About</a></li>
+            <li>
+              <a href="contact.html" class="nav-link text-[18px]">Contact</a>
+            </li>
+          </ul>
+
+ 
+          <div
+            class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-2 md:space-y-0 mt-4 md:mt-0"
+          >
+           
+              <!-- cart-- -->
+               <div>
+
+                 <label tabindex="0"  onclick="my_modal_1.showModal()" class="btn btn-ghost btn-circle">
+                <div class="indicator">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293
+                  2.293c-.63.63-.184 1.707.707
+                  1.707H17m0 0a2 2 0 100 4 2 2 0
+                  000-4zm-8 2a2 2 0 11-4 0 2 2 0 014
+                  0z"
+                    />
+                  </svg>
+                  <span
+                    class="badge badge-sm indicator-item bg-red-600 text-white"
+                    >3</span
+                  >
+                </div>
+              </label>
+              <dialog id="my_modal_1" class="modal">
+                <div class="modal-box sm:w-96 w-11/12 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-xl shadow-lg relative">
+                  
+                  <!-- Close Button -->
+                  <button
+                    class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3"
+                    onclick="document.getElementById('my_modal_1').close()"
+                    aria-label="Close modal"
+                  >
+                    ✕
+                  </button>
+
+                  <!-- Modal Title -->
+                  <h3 class="text-xl font-bold mb-6 text-center uppercase tracking-wider text-pink-500 dark:text-yellow-400">
+                    🛒 Order Now
+                  </h3>
+
+                  <!-- Modal Content -->
+                  <div class="space-y-4">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                      <span class="block text-lg font-semibold mb-1">3 Items</span>
+                      <span class="block text-blue-600 dark:text-blue-300">Subtotal: <strong>$999</strong></span>
+                    </div>
+
+                    <div class="card-actions mt-4">
+                      <button class="btn btn-block bg-gradient-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 transition">
+                        View Cart
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </dialog>
+
+               </div>
+               
+     
+               <!-- profile---- -->
+
+                 <label tabindex="0"  onclick="my_modal_2.showModal()" class="btn btn-ghost btn-circle avatar">
+             
+                <div
+                  class="w-12 h-12 rounded-full border-4 border-red-400 overflow-hidden"
+                >
+                  <img
+                    src="img/profile.jpg"
+                    alt="User Avatar"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </label>
+              <dialog id="my_modal_2" class="modal">
+            <div class="modal-box sm:w-[90%] md:w-[50%] lg:w-[30%] max-w-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 shadow-lg rounded-xl relative">
+              
+              <!-- Close Button -->
+              <button
+                class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+                onclick="document.getElementById('my_modal_2').close()"
+              >
+                ✕
+              </button>
+
+              <!-- Title -->
+              <h3 class="text-lg font-bold mb-4 text-center border-b pb-2">Account Menu</h3>
+
+              <!-- Menu -->
+              <ul class="menu space-y-2 w-full px-4 text-base">
+                <li>
+                  <a href="#" class="rounded-md hover:bg-blue-100 dark:hover:bg-gray-700 transition">👤 Profile</a>
+                </li>
+                <li>
+                  <a href="#" class="rounded-md hover:bg-blue-100 dark:hover:bg-gray-700 transition">⚙️ Settings</a>
+                </li>
+                <li>
+                  <a href="#" class="rounded-md hover:bg-red-100 dark:hover:bg-red-800 text-red-600 dark:text-red-400 transition">🚪 Logout</a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+
+
+          </div>
+
+          <!-- --------dark mood -->
+            <button
+              id="darkToggle"
+              class="btn btn-sm flex items-center gap-5 sm:gap-3"
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+            >
+              <span id="dark-icon" class="hidden">🌙</span>
+              <span id="light-icon">☀️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav> 
+
+
+
+    <!-- banner section start---------------- -->
+    <section
+      class="py-24 bg-gradient-to-r from-blue-50 to-white dark:from-gray-900 dark:to-gray-900"
+    >
+      <div class="container mx-auto px-4">
+        <div class="slider">
+          <!-- Slide 1 -->
+          <div class="mt-16">
+            <div
+              class="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-10"
+            >
+              <div class="text-center md:text-left p-5 md:w-1/2">
+                <h1
+                  class="text-2xl md:text-3xl lg:text-5xl font-extrabold text-gray-800 dark:text-white mb-5 leading-10"
+                >
+                  Up to <span class="text-red-400">50% OFF</span> <br />
+                  on all Men's Wear
+                </h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg mb-8">
+                  Discover exclusive deals on top fashion brands. Limited time
+                  offer!
+                </p>
+                <!-- MODEL-- -->
+                <button
+                  onclick="my_modal_3.showModal()"
+                  class="btn bg-red-400 hover:bg-red-500 text-white font-semibold py-3 px-6 rounded-full transition"
+                >
+                  Order Now!
+                </button>
+
+                <dialog id="my_modal_3" class="modal">
+                  <div class="modal-box sm:w-1/4 sm:max-w-2xl">
+                    <!-- Close Button -->
+                    <button
+                      class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+                      onclick="document.getElementById('my_modal_3').close()"
+                    >
+                      ✕
+                    </button>
+
+                    <!-- Title -->
+                    <h3 class="text-lg font-bold mb-4 text-center">
+                      Order Now
+                    </h3>
+
+                    <!-- Form Starts -->
+                    <form
+                      id="modalForm"
+                      class="flex flex-col items-center space-y-4"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Your name"
+                        class="border-2 py-2 px-4 rounded-full border-red-400 w-[100%]"
+                        required
+                      />
+                      <input
+                        type="email"
+                        placeholder="Enter your email"
+                        class="border-2 py-2 px-4 rounded-full border-red-400 w-[100%]"
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Address"
+                        class="border-2 py-2 px-4 rounded-full border-red-400 w-[100%]"
+                        required
+                      />
+                      <button
+                        type="submit"
+                        class="btn bg-red-400 text-white w-1/3 hover:bg-red-500"
+                      >
+                        Send
+                      </button>
+                    </form>
+                  </div>
+                </dialog>
+              </div>
+              <div
+                class="relative flex justify-center items-center w-full md:w-1/2"
+              >
+                <div
+                  class="absolute w-60 h-60 md:w-[300px] md: top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-red-100 dark:bg-red-900 -rotate-45 z-0 rounded-tr-[100%]"
+                ></div>
+                <img
+                  src="img/shopping.png"
+                  alt="Shopping clothes"
+                  class="w-full max-w-xs sm:max-w-sm md:max-w-md relative z-10"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="mt-16">
+            <div
+              class="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-10"
+            >
+              <div class="text-center md:text-left p-5 md:w-1/2">
+                <h1
+                  class="text-2xl md:text-3xl lg:text-5xl font-extrabold text-gray-800 dark:text-white mb-5 leading-10"
+                >
+                  New Arrival <br />
+                  <span class="text-blue-500">Exclusive Collection</span>
+                </h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg mb-8">
+                  Check out our latest styles and designs for this season.
+                </p>
+                <button
+                  onclick="my_modal_4.showModal()"
+                  class="btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-full transition"
+                >
+                  Order Now!
+                </button>
+
+                <!-- Slide 2 Modal -->
+                <dialog id="my_modal_4" class="modal">
+                  <div class="modal-box sm:w-1/4 sm:max-w-2xl">
+                    <button
+                      class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+                      onclick="document.getElementById('my_modal_4').close()"
+                    >
+                      ✕
+                    </button>
+                    <h3 class="text-lg font-bold mb-4 text-center">
+                      Order Now
+                    </h3>
+                    <form
+                      id="modalForm2"
+                      class="flex flex-col items-center space-y-4"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Your name"
+                        class="border-2 py-2 px-4 rounded-full border-blue-400 w-full"
+                        required
+                      />
+                      <input
+                        type="email"
+                        placeholder="Enter your email"
+                        class="border-2 py-2 px-4 rounded-full border-blue-400 w-full"
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Address"
+                        class="border-2 py-2 px-4 rounded-full border-blue-400 w-full"
+                        required
+                      />
+                      <button
+                        type="submit"
+                        class="btn bg-blue-500 text-white w-1/3 hover:bg-blue-600"
+                      >
+                        Send
+                      </button>
+                    </form>
+                  </div>
+                </dialog>
+              </div>
+              <div
+                class="relative flex justify-center items-center w-full md:w-1/2"
+              >
+                <div
+                  class="absolute w-60 h-60 md:w-[300px] md: top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-100 dark:bg-blue-900 -rotate-45 z-0 rounded-tr-[100%]"
+                ></div>
+                <img
+                  src="img/sale.png"
+                  alt="New arrival clothes"
+                  class="w-full max-w-xs sm:max-w-sm md:max-w-md relative z-10"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="mt-16">
+            <div
+              class="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-10"
+            >
+              <div class="text-center md:text-left p-5 md:w-1/2">
+                <h1
+                  class="text-2xl md:text-3xl lg:text-5xl font-extrabold text-gray-800 dark:text-white mb-5 leading-10"
+                >
+                  Summer Sale <br />
+                  <span class="text-green-500">Limited Time Offer</span>
+                </h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg mb-8">
+                  Grab your favorite outfits at unbeatable prices.
+                </p>
+                <!-- Slide 3 Button -->
+                <button
+                  onclick="my_modal_5.showModal()"
+                  class="btn bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-full transition"
+                >
+                  Order Now!
+                </button>
+
+                <!-- Slide 3 Modal -->
+                <dialog id="my_modal_5" class="modal">
+                  <div class="modal-box sm:w-1/4 sm:max-w-2xl">
+                    <button
+                      class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+                      onclick="document.getElementById('my_modal_5').close()"
+                    >
+                      ✕
+                    </button>
+                    <h3 class="text-lg font-bold mb-4 text-center">
+                      Order Now
+                    </h3>
+                    <form
+                      id="modalForm3"
+                      class="flex flex-col items-center space-y-4"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Your name"
+                        class="border-2 py-2 px-4 rounded-full border-green-400 w-full"
+                        required
+                      />
+                      <input
+                        type="email"
+                        placeholder="Enter your email"
+                        class="border-2 py-2 px-4 rounded-full border-green-400 w-full"
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Address"
+                        class="border-2 py-2 px-4 rounded-full border-green-400 w-full"
+                        required
+                      />
+                      <button
+                        type="submit"
+                        class="btn bg-green-500 text-white w-1/3 hover:bg-green-600"
+                      >
+                        Send
+                      </button>
+                    </form>
+                  </div>
+                </dialog>
+              </div>
+              <div
+                class="relative flex justify-center items-center w-full md:w-1/2"
+              >
+                <div
+                  class="absolute w-60 h-60 md:w-[300px] md: top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-green-100 dark:bg-green-900 -rotate-45 z-0 rounded-tr-[100%]"
+                ></div>
+                <img
+                  src="img/grocery-image.png"
+                  alt="Summer sale clothes"
+                  class="w-full max-w-xs sm:max-w-sm md:max-w-md relative z-10"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- top selling product section strat------------ -->
+
+    <section
+      class="py-20 capitalize bg-slate-100 dark:bg-gray-900 dark:border-t-2 dark:border-red-300"
+    >
+      <div class="container mx-auto">
+        <div class="text-center">
+          <p class="text-red-400 text-sm leading-10">
+            top selling product for you
+          </p>
+          <h1
+            class="text-black dark:text-white text-2xl sm:text-4xl font-bold font-serif pb-2"
+          >
+            top selling products
+          </h1>
+          <p class="text-sm text-gray-400 dark:text-gray-300">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae,
+            aliquid?
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 justify-items-center mt-10"
+        >
+          <!-- Card 1 -->
+          <div class="card w-1/2 sm:w-full shadow-sm dark:bg-gray-800">
+            <figure>
+              <img
+                src="img/women.png"
+                alt="Women Ethics"
+                class="h-[250px] mx-auto"
+              />
+            </figure>
+            <div class="card-body text-left px-6 pb-6">
+              <h2 class="card-title text-gray-900 dark:text-white">
+                Woman's Ethics
+              </h2>
+              <p class="text-gray-600 dark:text-gray-300">White</p>
+              <div
+                class="card-actions flex items-center gap-2 text-yellow-400 mt-2"
+              >
+                <span class="flex space-x-0.5">
+                  <!-- ৫ স্টার SVG (একটি কপি করে ৫ বার ব্যবহার করুন) -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.973a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.39 2.462a1 1 0 00-.364 1.118l1.287 3.974c.3.922-.755 1.688-1.54 1.118l-3.39-2.462a1 1 0 00-1.175 0l-3.39 2.462c-.784.57-1.838-.196-1.54-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.973z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-gray-900 dark:text-white">4.4</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card w-1/2 sm:w-full shadow-sm dark:bg-gray-800">
+            <figure>
+              <img
+                src="img/women3.jpg"
+                alt="Men's Wear"
+                class="h-[250px] mx-auto"
+              />
+            </figure>
+            <div class="card-body text-left px-6 pb-6">
+              <h2 class="card-title text-gray-900 dark:text-white">
+                Men's Wear
+              </h2>
+              <p class="text-gray-600 dark:text-gray-300">Black</p>
+              <div
+                class="card-actions flex items-center gap-2 text-yellow-400 mt-2"
+              >
+                <span class="flex space-x-0.5">
+                  <!-- ৫ স্টার SVG কপি করুন -->
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.973a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.39 2.462a1 1 0 00-.364 1.118l1.287 3.974c.3.922-.755 1.688-1.54 1.118l-3.39-2.462a1 1 0 00-1.175 0l-3.39 2.462c-.784.57-1.838-.196-1.54-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.973z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-gray-900 dark:text-white">5</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card w-1/2 sm:w-full shadow-sm dark:bg-gray-800">
+            <figure>
+              <img
+                src="img/women4.jpg"
+                alt="Men's Wear"
+                class="h-[250px] mx-auto"
+              />
+            </figure>
+            <div class="card-body text-left px-6 pb-6">
+              <h2 class="card-title text-gray-900 dark:text-white">
+                women's westan
+              </h2>
+              <p class="text-gray-600 dark:text-gray-300">yellow</p>
+              <div
+                class="card-actions flex items-center gap-2 text-yellow-400 mt-2"
+              >
+                <span class="flex space-x-0.5">
+                  <!-- ৫ স্টার SVG কপি করুন -->
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.973a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.39 2.462a1 1 0 00-.364 1.118l1.287 3.974c.3.922-.755 1.688-1.54 1.118l-3.39-2.462a1 1 0 00-1.175 0l-3.39 2.462c-.784.57-1.838-.196-1.54-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.973z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-gray-900 dark:text-white">4.2</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card w-1/2 sm:w-full shadow-sm dark:bg-gray-800">
+            <figure>
+              <img
+                src="img/women.png"
+                alt="Men's Wear"
+                class="h-[250px] mx-auto"
+              />
+            </figure>
+            <div class="card-body text-left px-6 pb-6">
+              <h2 class="card-title text-gray-900 dark:text-white">
+                printed t-shirt
+              </h2>
+              <p class="text-gray-600 dark:text-gray-300">red</p>
+              <div
+                class="card-actions flex items-center gap-2 text-yellow-400 mt-2"
+              >
+                <span class="flex space-x-0.5">
+                  <!-- ৫ স্টার SVG কপি করুন -->
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.973a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.39 2.462a1 1 0 00-.364 1.118l1.287 3.974c.3.922-.755 1.688-1.54 1.118l-3.39-2.462a1 1 0 00-1.175 0l-3.39 2.462c-.784.57-1.838-.196-1.54-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.973z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-gray-900 dark:text-white">4.7</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card w-1/2 sm:w-full shadow-sm dark:bg-gray-800">
+            <figure>
+              <img
+                src="img/women2.jpg"
+                alt="Men's Wear"
+                class="h-[250px] mx-auto"
+              />
+            </figure>
+            <div class="card-body text-left px-6 pb-6">
+              <h2 class="card-title text-gray-900 dark:text-white">googles</h2>
+              <p class="text-gray-600 dark:text-gray-300">brown</p>
+              <div
+                class="card-actions flex items-center gap-2 text-yellow-400 mt-2"
+              >
+                <span class="flex space-x-0.5">
+                  <!-- ৫ স্টার SVG কপি করুন -->
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.973a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.39 2.462a1 1 0 00-.364 1.118l1.287 3.974c.3.922-.755 1.688-1.54 1.118l-3.39-2.462a1 1 0 00-1.175 0l-3.39 2.462c-.784.57-1.838-.196-1.54-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.973z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-gray-900 dark:text-white">4.5</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 flex justify-center">
+          <button
+            class="px-6 py-2 bg-red-400 text-white rounded-lg font-semibold shadow-md hover:bg-red-500 transition-all duration-300 dark:bg-red-500 dark:hover:bg-red-600"
+          >
+            View All Products
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- tranding product section strat------------ -->
+
+    <section
+      class="py-10 sm:py-20 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-gray-900 dark:to-gray-800 capitalize"
+    >
+      <div class="container mx-auto">
+        <div class="text-center sm:text-left">
+          <p class="text-red-400 text-sm leading-10">tranding product</p>
+          <h1
+            class="text-black dark:text-white text-2xl sm:text-4xl font-bold font-serif pb-2"
+          >
+            top tranding products
+          </h1>
+          <p class="text-sm text-gray-400 dark:text-gray-300">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae,
+            aliquid?
+          </p>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-4 xl:gap-2 pt-32 place-items-center"
+        >
+          <!-- Card Start -->
+          <div
+            class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg w-[300px] h-[280px] p-2 mb-20 lg:mb-0 md:mb-20 group hover:bg-black transition-all duration-700 dark:hover:bg-red-400"
+          >
+            <!-- Top Image Design -->
+            <figure
+              class="absolute -top-20 left-1/2 transform -translate-x-1/2 z-10"
+            >
+              <div
+                class="dark:border-gray-800 flex items-center justify-center"
+              >
+                <img
+                  src="img/shirt.png"
+                  alt="Shirt"
+                  class="w-40 h-40 object-contain"
+                />
+              </div>
+            </figure>
+
+            <!-- Card Body -->
+            <div
+              class="pt-20 text-center text-gray-800 dark:text-white group-hover:text-white"
+            >
+              <div
+                class="items-center justify-center card-actions flex gap-2 text-yellow-400"
+              >
+                <!-- ৫টি স্টার -->
+                <span>★★★★★</span>
+              </div>
+              <h3 class="text-lg font-semibold mb-1">Casual Wear</h3>
+
+              <p
+                class="text-sm text-gray-600 dark:text-gray-300 group-hover:text-white"
+              >
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </p>
+              <button
+                class="mt-4 px-5 py-2 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-full"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+
+          <!-- card -2  -->
+
+          <div
+            class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg w-[300px] h-[280px] p-2 group hover:bg-black transition-all duration-700 mb-20 lg:mb-0 md:20 dark:hover:bg-red-400"
+          >
+            <!-- Top Image Design -->
+            <figure
+              class="absolute -top-20 left-1/2 transform -translate-x-1/2 z-10"
+            >
+              <div
+                class="dark:border-gray-800 flex items-center justify-center"
+              >
+                <img
+                  src="img/shirt3.png"
+                  alt="Shirt"
+                  class="w-40 h-40 object-contain"
+                />
+              </div>
+            </figure>
+
+            <!-- Card Body -->
+            <div
+              class="pt-20 text-center text-gray-800 dark:text-white group-hover:text-white"
+            >
+              <div
+                class="items-center justify-center card-actions flex gap-2 text-yellow-400"
+              >
+                <!-- ৫টি স্টার -->
+                <span>★★★★★</span>
+              </div>
+              <h3 class="text-lg font-semibold mb-1">women's shirt</h3>
+
+              <p
+                class="text-sm text-gray-600 dark:text-gray-300 group-hover:text-white"
+              >
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </p>
+              <button
+                class="mt-4 px-5 py-2 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-full"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+
+          <!-- card-3-- -->
+
+          <div
+            class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg w-[300px] h-[280px] p-2 group hover:bg-black transition-all duration-700 mb-20 lg:mb-0 dark:hover:bg-red-400"
+          >
+            <!-- Top Image Design -->
+            <figure
+              class="absolute -top-20 left-1/2 transform -translate-x-1/2 z-10"
+            >
+              <div
+                class="dark:border-gray-800 flex items-center justify-center"
+              >
+                <img
+                  src="img/shirt2.png"
+                  alt="Shirt"
+                  class="w-40 h-40 object-contain"
+                />
+              </div>
+            </figure>
+
+            <!-- Card Body -->
+            <div
+              class="pt-20 text-center text-gray-800 dark:text-white group-hover:text-white"
+            >
+              <div
+                class="items-center justify-center card-actions flex gap-2 text-yellow-400"
+              >
+                <!-- ৫টি স্টার -->
+                <span>★★★★★</span>
+              </div>
+              <h3 class="text-lg font-semibold mb-1">printed shirt</h3>
+
+              <p
+                class="text-sm text-gray-600 dark:text-gray-300 group-hover:text-white"
+              >
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </p>
+              <button
+                class="mt-4 px-5 py-2 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-full"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+          <!-- Card End -->
+        </div>
+      </div>
+    </section>
+
+    <!-- winter sale section start---------------- -->
+
+    <section
+      class="py-20 bg-gray-100 capitalize dark:bg-gray-900 text-gray-800 dark:text-white"
+    >
+      <div class="container mx-auto px-4">
+        <div
+          class="flex flex-col lg:flex-row items-center justify-center gap-20"
+        >
+          <!-- Left side image -->
+          <div>
+            <img
+              src="img/women2.jpg"
+              alt=""
+              class="object-cover shadow-2xl shadow-black hover:translate-y-2 hover:shadow-inner transition-transform duration-300 ease-in-out w-[330px] "
+            />
+          </div>
+
+          <!-- Right side content -->
+          <div class="max-w-lg space-y-4">
+            <h1 class="text-2xl sm:text-3xl font-bold">
+              Winter Sale Up to
+              <span class="text-red-400 font-extralightbold">50%</span> Off
+            </h1>
+            <p class="text-base leading-relaxed text-gray-400">
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+              Similique reiciendis soluta saepe corrupti possimus. Deleniti
+              possimus ipsam ad.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-center gap-2">
+                <span
+                  class="bg-orange-200 dark:bg-orange-400 text-blue-600 dark:text-white p-2 rounded-full"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
+                    />
+                  </svg>
+                </span>
+                Quality products
+              </li>
+              <li class="flex items-center gap-2">
+                <span
+                  class="bg-blue-100 dark:bg-blue-400 text-black dark:text-white p-2 rounded-full"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                    />
+                  </svg>
+                </span>
+                Fast Delivery
+              </li>
+              <li class="flex items-center gap-2">
+                <span
+                  class="bg-yellow-100 dark:bg-yellow-400 text-red-400 dark:text-white p-2 rounded-full"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                    />
+                  </svg>
+                </span>
+                easy paymant method
+              </li>
+
+              <li class="flex items-center gap-2">
+                <span
+                  class="bg-red-200 dark:bg-red-400 text-black dark:text-white p-2 rounded-full"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"
+                    />
+                  </svg>
+                </span>
+                get offer
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---get notified section part-- -->
+
+    <section
+      class="py-16 text-center capitalize bg-gradient-to-r from-orange-400 via-red-500 to-red-600 dark:from-orange-500 dark:via-red-600 dark:to-red-700 text-white"
+    >
+      <div class="container mx-auto px-4">
+        <div class="max-w-xl mx-auto space-y-6">
+          <h1 class="font-bold text-xl sm:text-3xl">
+            Get notified about new products
+          </h1>
+
+          <form
+            action=""
+            class="flex flex-row sm:flex-row items-center justify-center gap-2"
+          >
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="px-4 py-3 w-full sm:w-auto text-black dark:text-white bg-white dark:bg-gray-800 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white transition"
+            />
+            <button
+              type="submit"
+              class="px-6 py-3 bg-white text-red-600 font-semibold hover:bg-red-300 hover:text-white dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800 transition"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- testimonial section start-------- -->
+   <section class="py-20 capitalize bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <p class="text-red-400 text-sm leading-8">what our customer say</p>
+      <h1 class="text-black dark:text-white text-2xl sm:text-4xl font-bold font-serif pb-2">testimonial</h1>
+      <p class="text-sm text-gray-400 dark:text-gray-300">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, aliquid?
+      </p>
+    </div>
+
+    <!-- Slider Container -->
+  <div class="testimonial-slider flex flex-wrap justify-center gap-6">
+  
+  <!-- Card 1 -->
+  <div class="p-4">
+     <div class="w-full md:w-[350px]  flex flex-col justify-between border-2 border-red-400 bg-white dark:bg-gray-800 rounded-2xl p-8 relative mx-auto shadow-lg">
+      <div class="absolute top-2 left-4 text-red-500 text-8xl opacity-35 select-none">“</div>
+      <div class="relative z-10 mt-5">
+        <p class="text-[16px] text-gray-400 leading-relaxed">
+          "I had an amazing experience! The team was extremely professional and helped me every step of the way. Highly recommended!"
+        </p>
+      </div>
+      <div class="flex items-center gap-4 mt-6">
+        <img src="img/women.png" alt="User" class="w-16 h-16 rounded-full border-4 border-red-500 shadow-md" />
+        <div>
+          <h4 class="font-semibold text-lg">Sarah Johnson</h4>
+          <span class="text-sm text-gray-500 dark:text-gray-400">Marketing Manager</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="p-4">
+    <div class="w-full md:w-[350px]  flex flex-col justify-between border-2 border-red-400 bg-white dark:bg-gray-800 rounded-2xl p-8 relative mx-auto shadow-lg">
+      <div class="absolute top-2 left-4 text-red-500 text-8xl opacity-35 select-none">“</div>
+      <div class="relative z-10 mt-5">
+        <p class="text-[16px] text-gray-400 leading-relaxed">
+          "Fantastic support and product! Would definitely recommend to everyone. It really exceeded all my expectations and helped.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 mt-6">
+        <img src="img/women4.jpg" alt="User" class="w-16 h-16 rounded-full border-4 border-red-500 shadow-md" />
+        <div>
+          <h4 class="font-semibold text-lg">Emily Brown</h4>
+          <span class="text-sm text-gray-500 dark:text-gray-400">Product Designer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="p-4">
+     <div class="w-full md:w-[350px]  flex flex-col justify-between border-2 border-red-400 bg-white dark:bg-gray-800 rounded-2xl p-8 relative mx-auto shadow-lg">
+      <div class="absolute top-2 left-4 text-red-500 text-8xl opacity-35 select-none">“</div>
+      <div class="relative z-10 mt-5">
+        <p class="text-[16px] text-gray-400 leading-relaxed">
+          "Truly a delightful experience. From start to finish, the journey was smooth and professional. The attention to detail was impressive."
+        </p>
+      </div>
+      <div class="flex items-center gap-4 mt-6">
+        <img src="img/women2.jpg" alt="User" class="w-16 h-16 rounded-full border-4 border-red-500 shadow-md" />
+        <div>
+          <h4 class="font-semibold text-lg">Jessica Lee</h4>
+          <span class="text-sm text-gray-500 dark:text-gray-400">UI/UX Designer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Card 4 -->
+  <div class="p-4">
+     <div class="w-full md:w-[350px]  flex flex-col justify-between border-2 border-red-400 bg-white dark:bg-gray-800 rounded-2xl p-8 relative mx-auto shadow-lg">
+      <div class="absolute top-2 left-4 text-red-500 text-8xl opacity-35 select-none">“</div>
+      <div class="relative z-10 mt-5">
+        <p class="text-[16px] text-gray-400 leading-relaxed">
+          "I had an amazing experience! The team was extremely professional and helped me every step of the way. Highly recommended!"
+        </p>
+      </div>
+      <div class="flex items-center gap-4 mt-6">
+        <img src="img/women3.jpg" alt="User" class="w-16 h-16 rounded-full border-4 border-red-500 shadow-md" />
+        <div>
+          <h4 class="font-semibold text-lg">toha Johnson</h4>
+          <span class="text-sm text-gray-500 dark:text-gray-400">Marketing Manager</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- Card 5 -->
+  <div class="p-4">
+    <div class="w-full md:w-[350px]  flex flex-col justify-between border-2 border-red-400 bg-white dark:bg-gray-800 rounded-2xl p-8 relative mx-auto shadow-lg">
+      <div class="absolute top-2 left-4 text-red-500 text-8xl opacity-35 select-none">“</div>
+      <div class="relative z-10 mt-5">
+        <p class="text-[16px] text-gray-400 leading-relaxed">
+          "I had an amazing experience! The team was extremely professional and helped me every step of the way. Highly recommended! "
+        </p>
+      </div>
+      <div class="flex items-center gap-4 mt-6">
+        <img src="img/women.png" alt="User" class="w-16 h-16 rounded-full border-4 border-red-500 shadow-md" />
+        <div>
+          <h4 class="font-semibold text-lg">Shipu islam</h4>
+          <span class="text-sm text-gray-500 dark:text-gray-400">web designer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+  </div>
+</section>
+
+<!-- ---new arrival section--- -->
+ <section class="bg-white dark:bg-gray-700 py-16 px-4 md:px-20 capitalize">
+    <div class="container mx-auto">
+  <h2 class="text-3xl font-bold text-center mb-5 dark:text-white">New Arrivals</h2>
+
+    <div class="flex items-center gap-4 my-6">
+      <!-- Left Border Line -->
+      <div class="flex-grow h-px bg-red-400 dark:bg-red-400"></div>
+
+      <!-- Center Text -->
+      <p class="text-sm sm:text-base text-gray-500 dark:text-gray-400 tracking-widest uppercase animate-pulse">
+        Check our new today!
+      </p>
+
+      <!-- Right Border Line -->
+      <div class="flex-grow h-px bg-red-400 dark:bg-red-400"></div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="text-center mt-10 mb-10 space-x-4 capitalize">
+      <button
+        class="filter-btn px-4 py-2 border rounded text-sm active bg-red-500 text-white border-red-500  dark:text-white"
+        data-filter="all"
+      >
+        All
+      </button>
+      <button
+        class="filter-btn px-4 py-2 border border-red-500 rounded text-sm dark:border-red-500"
+        data-filter=".men"
+      >
+        Men
+      </button>
+      <button
+        class="filter-btn px-4 py-2 border border-red-500 rounded text-sm dark:border-red-500"
+        data-filter=".women"
+      >
+        Women
+      </button>
+      <button
+        class="filter-btn px-4 py-2 border border-red-500 rounded text-sm dark:border-red-500"
+        data-filter=".huddie"
+      >
+        Huddie
+      </button>
+    </div>
+
+    <!-- Slick Slider Container -->
+    <div id="product-list" class="arrival-slider">
+      <!-- Card 1 -->
+      <div class="mix women relative group overflow-hidden shadow rounded-lg bg-white dark:bg-gray-800 flex flex-col mx-2">
+        <div class="h-[300px] overflow-hidden rounded-t-lg">
+          <img
+            src="img/women.png"
+            alt="Product"
+            class="w-full h-full object-cover transition-transform duration-500 ease-in-out transform group-hover:scale-110 group-hover:rotate-1"
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex justify-center items-center gap-4 rounded-t-lg"
+        >
+          <button
+            class="bg-white p-2 rounded-full hover:bg-gray-200"
+            aria-label="Search Product"
+          >
+            <i class="fas fa-search text-gray-600 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-pink-100"
+            aria-label="Add to Favorites"
+          >
+            <i class="fas fa-heart text-red-500 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-green-100"
+            aria-label="Add to Cart"
+          >
+            <i class="fas fa-shopping-cart text-green-500 text-[16px]"></i>
+          </button>
+        </div>
+        <div class="p-4 flex justify-between items-start flex-grow">
+          <div>
+            <h4 class="text-lg font-semibold pb-2 dark:text-white">Floral Sweatshirt</h4>
+            <p class="text-gray-500 flex items-center gap-2 dark:text-gray-400">
+              Price <span class="text-red-400 dark:text-red-400">$49.00</span>
+            </p>
+          </div>
+          <div class="text-yellow-500 text-right">
+            <p class="text-gray-400 pb-1 dark:text-gray-500">satchesl</p>
+            <div>
+              <i class="fas fa-star text-[16px]"></i>
+              <i class="fas fa-star text-[16px]"></i>
+              <i class="fas fa-star text-[16px]"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="mix men relative group overflow-hidden shadow rounded-lg bg-white dark:bg-gray-800 flex flex-col mx-2">
+        <div class="h-[300px] overflow-hidden rounded-t-lg">
+          <img
+            src="img/shirt2.png"
+            alt="Men Shirt"
+            class="w-full h-full object-cover transition-transform duration-500 ease-in-out transform group-hover:scale-110 group-hover:rotate-1"
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex justify-center items-center gap-4 rounded-t-lg"
+        >
+          <button
+            class="bg-white p-2 rounded-full hover:bg-gray-200"
+            aria-label="Search Product"
+          >
+            <i class="fas fa-search text-gray-600 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-pink-100"
+            aria-label="Add to Favorites"
+          >
+            <i class="fas fa-heart text-red-500 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-green-100"
+            aria-label="Add to Cart"
+          >
+            <i class="fas fa-shopping-cart text-green-500 text-[16px]"></i>
+          </button>
+        </div>
+        <div class="p-4 flex justify-between items-start flex-grow">
+          <div>
+            <h4 class="text-lg font-semibold pb-2 dark:text-white">Slim Fit Shirt</h4>
+            <p class="text-gray-500 flex items-center gap-2 dark:text-gray-400">
+              Price <span class="text-red-400 dark:text-red-400">$35.00</span>
+            </p>
+          </div>
+          <div class="text-yellow-500 text-right">
+            <p class="text-gray-400 pb-1 dark:text-gray-500">menwear</p>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star-half-alt text-[16px]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="mix women relative group overflow-hidden shadow rounded-lg bg-white dark:bg-gray-800 flex flex-col mx-2">
+        <div class="h-[300px] overflow-hidden rounded-t-lg">
+          <img
+            src="img/women2.jpg"
+            alt="Women's Dress"
+            class="w-full h-full object-cover transition-transform duration-500 ease-in-out transform group-hover:scale-110 group-hover:rotate-1"
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex justify-center items-center gap-4 rounded-t-lg"
+        >
+          <button
+            class="bg-white p-2 rounded-full hover:bg-gray-200"
+            aria-label="Search Product"
+          >
+            <i class="fas fa-search text-gray-600 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-pink-100"
+            aria-label="Add to Favorites"
+          >
+            <i class="fas fa-heart text-red-500 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-green-100"
+            aria-label="Add to Cart"
+          >
+            <i class="fas fa-shopping-cart text-green-500 text-[16px]"></i>
+          </button>
+        </div>
+        <div class="p-4 flex justify-between items-start flex-grow">
+          <div>
+            <h4 class="text-lg font-semibold pb-2 dark:text-white">Elegant Dress</h4>
+            <p class="text-gray-500 flex items-center gap-2 dark:text-gray-400">
+              Price <span class="text-red-400 dark:text-red-400">$58.00</span>
+            </p>
+          </div>
+          <div class="text-yellow-500 text-right">
+            <p class="text-gray-400 pb-1 dark:text-gray-500">dress</p>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="mix men relative group overflow-hidden shadow rounded-lg bg-white dark:bg-gray-800 flex flex-col mx-2">
+        <div class="h-[300px] overflow-hidden rounded-t-lg">
+          <img
+            src="img/shirt.png"
+            alt="Hoodie"
+            class="w-full h-full object-cover transition-transform duration-500 ease-in-out transform group-hover:scale-110 group-hover:rotate-1"
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex justify-center items-center gap-4 rounded-t-lg"
+        >
+          <button
+            class="bg-white p-2 rounded-full hover:bg-gray-200"
+            aria-label="Search Product"
+          >
+            <i class="fas fa-search text-gray-600 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-pink-100"
+            aria-label="Add to Favorites"
+          >
+            <i class="fas fa-heart text-red-500 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-green-100"
+            aria-label="Add to Cart"
+          >
+            <i class="fas fa-shopping-cart text-green-500 text-[16px]"></i>
+          </button>
+        </div>
+        <div class="p-4 flex justify-between items-start flex-grow">
+          <div>
+            <h4 class="text-lg font-semibold pb-2 dark:text-white">Unisex Hoodie</h4>
+            <p class="text-gray-500 flex items-center gap-2 dark:text-gray-400">
+              Price <span class="text-red-400 dark:text-red-400">$42.00</span>
+            </p>
+          </div>
+          <div class="text-yellow-500 text-right">
+            <p class="text-gray-400 pb-1 dark:text-gray-500">hoodie</p>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="mix huddie relative group overflow-hidden shadow rounded-lg bg-white dark:bg-gray-800 flex flex-col mx-2">
+        <div class="h-[300px] overflow-hidden rounded-t-lg">
+          <img
+            src="img/shirt3.png"
+            alt="Huddies Dress"
+            class="w-full h-full object-cover transition-transform duration-500 ease-in-out transform group-hover:scale-110 group-hover:rotate-1"
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex justify-center items-center gap-4 rounded-t-lg"
+        >
+          <button
+            class="bg-white p-2 rounded-full hover:bg-gray-200"
+            aria-label="Search Product"
+          >
+            <i class="fas fa-search text-gray-600 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-pink-100"
+            aria-label="Add to Favorites"
+          >
+            <i class="fas fa-heart text-red-500 text-[16px]"></i>
+          </button>
+          <button
+            class="bg-white p-2 rounded-full hover:bg-green-100"
+            aria-label="Add to Cart"
+          >
+            <i class="fas fa-shopping-cart text-green-500 text-[16px]"></i>
+          </button>
+        </div>
+        <div class="p-4 flex justify-between items-start flex-grow">
+          <div>
+            <h4 class="text-lg font-semibold pb-2 dark:text-white">huddies Dress</h4>
+            <p class="text-gray-500 flex items-center gap-2 dark:text-gray-400">
+              Price <span class="text-red-400 dark:text-red-400">$88.00</span>
+            </p>
+          </div>
+          <div class="text-yellow-500 text-right">
+            <p class="text-gray-400 pb-1 dark:text-gray-500">dress</p>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+            <i class="fas fa-star text-[16px]"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+
+<!-- -------Levi's Denim Shirt section strat------------ -->
+<!-- Heading -->
+<h2 class="text-3xl font-bold text-center mt-10 mb-10 dark:text-white">
+  Featured Product
+</h2>
+<section class="py-12 px-4 max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-start dark:bg-gray-900 text-black dark:text-white">
+  <!-- Product Image -->
+  <div>
+    <img id="productImage" src="img/shirt.png" class="w-full rounded shadow" />
+  </div>
+
+  <!-- Product Info -->
+  <div class="text-center sm:text-left">
+    <h1 class="text-2xl font-semibold mb-2">Levi's Denim Shirt</h1>
+    <p class="text-xl font-bold mb-4">$120.00</p>
+
+    <!-- Color Options -->
+    <div class="mb-4 ">
+      <p class="text-sm font-medium mb-2 text-center sm:text-left">Color:</p>
+      <div class="flex space-x-2 justify-center sm:justify-start" id="colorButtons">
+        <button class=" color-btn w-6 h-6 rounded-full bg-green-700 border-2 border-transparent hover:border-black dark:hover:border-white" onclick="changeColor('green')"></button>
+        <button class="color-btn w-6 h-6 rounded-full bg-white border-2 border-transparent hover:border-black dark:hover:border-white" onclick="changeColor('white')"></button>
+        <button class="color-btn w-6 h-6 rounded-full bg-blue-700 border-2 border-transparent hover:border-black dark:hover:border-white" onclick="changeColor('blue')"></button>
+      </div>
+    </div>
+
+    <!-- Size Options -->
+    <div class="mb-6">
+      <p class="text-sm font-medium mb-2">Size:</p>
+      <div id="sizes" class="flex gap-2 justify-center sm:justify-start">
+        <button onclick="selectSize(this)" class="px-4 py-1 border rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-800">XS</button>
+        <button onclick="selectSize(this)" class="px-4 py-1 border rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-800">S</button>
+        <button onclick="selectSize(this)" class="px-4 py-1 border rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-800">M</button>
+        <button onclick="selectSize(this)" class="px-4 py-1 border rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-800">L</button>
+        <button disabled class="px-4 py-1 border rounded text-sm opacity-50 cursor-not-allowed">XL</button>
+      </div>
+    </div>
+
+  <!-- Buttons -->
+    <div class="space-y-3" >
+      <button class="w-1/2 mx-auto sm:w-full py-3 bg-gray-300  dark:bg-gray-700 text-black dark:text-white rounded hover:bg-gray-400 dark:hover:bg-gray-600 transition">Add to Bag</button>
+      <button class="w-1/2 mx-auto sm:w-full py-3 bg-yellow-400 text-black rounded flex items-center justify-center hover:bg-yellow-500 transition">
+        <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png" class="w-5 h-5 mr-2" alt="paypal"> Pay with <span class="ml-1 text-blue-800 font-semibold dark:text-blue-400">PayPal</span>
+      </button>
+    </div>
+
+    <!-- Size Chart -->
+    <div class="dark:text-gray-400 hover:text-black dark:hover:text-white mt-4 text-sm underline text-gray-500  cursor-pointer">Size Chart</div>
+
+    <!-- Description -->
+    <p class="mt-6 text-gray-600 text-sm leading-relaxed dark:text-gray-300">
+      Steele’s Lena Dress features a smocked bust, off the shoulder sleeves with eyelet design, and mini cut skirt with raw hem.
+    </p>
+    <ul class="mt-5 list-disc p-5 text-sm leading-6 text-left">
+      <li>MACHINE WASH AT MAX.TEMP. 30° C - NORMAL PROCESS</li>
+      <li>DO NOT BLEACH</li>
+      <li>DO NOT TUMBLE DRY</li>
+      <li>IRON AT MAX. TEMP. OF 110° C WITHOUT STEAM</li>
+      <li>DO NOT DRY CLEAN</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+
+<!-- -----we love section start---- -->
+
+<section class="py-20 bg-gray-200 text-white dark:bg-gray-800 dark:text-white">
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center mb-10 text-black dark:text-white">We Love</h1>
+
+    <div class="thumbnail-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <!-- Product Box Template -->
+      <!-- Repeatable Card Start -->
+      <div class="bg-gray-800 dark:bg-slate-700 rounded-lg p-4 shadow-md flex flex-col w-1/2 mx-auto sm:w-full h-full">
+        <div class="relative overflow-hidden group border rounded">
+          <img loading="lazy" id="mainImage1" src="img/shirt.png" class="w-full h-48 object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" />
+        </div>
+        <div class="mt-4 flex-1 flex flex-col justify-between" id="thumbnails1">
+          <div>
+            <h3 class="text-lg font-semibold">Cotton Top</h3>
+            <p class="text-sm text-gray-400">$39.00</p>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <img src="img/shirt.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage1', 'thumbnails1')" />
+            <img src="img/shirt2.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage1', 'thumbnails1')" />
+            <img src="img/shirt3.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage1', 'thumbnails1')" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeatable Card 2 -->
+      <div class="bg-gray-800 dark:bg-slate-700 rounded-lg p-4 shadow-md flex flex-col w-1/2 mx-auto sm:w-full h-full">
+        <div class="relative overflow-hidden group border rounded">
+          <img loading="lazy" id="mainImage2" src="img/women.png" class="w-full h-48 object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" />
+        </div>
+        <div class="mt-4 flex-1 flex flex-col justify-between" id="thumbnails2">
+          <div>
+            <h3 class="text-lg font-semibold">Long Sleeve Blouse</h3>
+            <p class="text-sm text-gray-400">$47.00</p>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <img src="img/women2.jpg" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage2', 'thumbnails2')" />
+            <img src="img/women3.jpg" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage2', 'thumbnails2')" />
+            <img src="img/women4.jpg" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage2', 'thumbnails2')" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeatable Card 3 -->
+      <div class="bg-gray-800 dark:bg-slate-700 rounded-lg p-4 shadow-md flex flex-col w-1/2 mx-auto sm:w-full h-full">
+        <div class="relative overflow-hidden group border rounded">
+          <img loading="lazy" id="mainImage3" src="img/women3.jpg" class="w-full h-48 object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" />
+        </div>
+        <div class="mt-4 flex-1 flex flex-col justify-between" id="thumbnails3">
+          <div>
+            <h3 class="text-lg font-semibold">Denim Jacket</h3>
+            <p class="text-sm text-gray-400">$33.00</p>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <img src="img/women.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage3', 'thumbnails3')" />
+            <img src="img/women4.jpg" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage3', 'thumbnails3')" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeatable Card 4 -->
+      <div class="bg-gray-800 dark:bg-slate-700 rounded-lg p-4 shadow-md flex flex-col w-1/2 mx-auto sm:w-full h-full">
+        <div class="relative overflow-hidden group border rounded">
+          <img loading="lazy" id="mainImage4" src="img/shirt2.png" class="w-full h-48 object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" />
+        </div>
+        <div class="mt-4 flex-1 flex flex-col justify-between" id="thumbnails4">
+          <div>
+            <h3 class="text-lg font-semibold">Western Shirt</h3>
+            <p class="text-sm text-gray-400">$115.00</p>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <img src="img/shirt2.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage4', 'thumbnails4')" />
+            <img src="img/shirt.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage4', 'thumbnails4')" />
+            <img src="img/shirt3.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage4', 'thumbnails4')" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeatable Card 5 -->
+      <div class="bg-gray-800 dark:bg-slate-700 rounded-lg p-4 shadow-md flex flex-col w-1/2 mx-auto sm:w-full h-full">
+        <div class="relative overflow-hidden group border rounded">
+          <img loading="lazy" id="mainImage5" src="img/women2.jpg" class="w-full h-48 object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" />
+        </div>
+        <div class="mt-4 flex-1 flex flex-col justify-between" id="thumbnails5">
+          <div>
+            <h3 class="text-lg font-semibold">Suede Biker Jacket</h3>
+            <p class="text-sm text-gray-400">$60.00</p>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <img src="img/women.png" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage5', 'thumbnails5')" />
+            <img src="img/women3.jpg" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage5', 'thumbnails5')" />
+            <img src="img/women4.jpg" class="thumb w-10 h-10 object-cover cursor-pointer border rounded hover:ring transition duration-200" onclick="changeImage(this, 'mainImage5', 'thumbnails5')" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ----------footer section start---------------- -->
+<footer class="py-20 bg-[url('/img/footer-pattern.jpg')] bg-cover bg-center bg-no-repeat text-white relative">
+  
+
+  <!-- Footer content -->
+  <div class="relative z-10 container mx-auto px-4 text-center sm:text-left">
+    <div class="flex flex-col md:flex-row md:justify-between gap-8">
+      
+      <!-- Logo + About -->
+      <div class="flex-1 min-w-[200px]">
+        <img src="img/logo.png" alt="Logo" class="mb-4 w-32">
+        <p class="text-gray-300 text-sm leading-relaxed">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque magni amet enim quia quo nam id corrupti perferendis, atque dolore.
+        </p>
+      </div>
+
+      <!-- Important Links -->
+      <div class="flex-1 min-w-[150px]">
+        <h3 class="text-xl font-semibold mb-4 dark:text-red-400">Important Links</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li><a href="#" class="hover:text-red-400 transition">Home</a></li>
+          <li><a href="#" class="hover:text-red-400 transition">About</a></li>
+          <li><a href="#" class="hover:text-red-400 transition">Contact</a></li>
+          <li><a href="#" class="hover:text-red-400 transition">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="flex-1 min-w-[150px]">
+        <h3 class="text-xl font-semibold mb-4 dark:text-red-400">Useful Links</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li><a href="#" class="hover:text-red-400 transition">Home</a></li>
+          <li><a href="#" class="hover:text-red-400 transition">About</a></li>
+          <li><a href="#" class="hover:text-red-400 transition">Contact</a></li>
+          <li><a href="#" class="hover:text-red-400 transition">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="flex-1 min-w-[200px]">
+        <h3 class="text-xl font-semibold mb-4 dark:text-red-400">Contact</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li>Uttara, Dhaka, Sector 7</li>
+          <li>📞 01838186509</li>
+          <li class="flex gap-4 text-xl mt-2 dark:text-red-400 justify-center sm:justify-start">
+            <a href="#" class="hover:text-red-400"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="hover:text-red-400"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-red-400"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-red-400"><i class="fab fa-linkedin"></i></a>
+          </li>
+        </ul>
+   
+    </div>
+
+   
+  </div>
+   <!-- Divider -->
+    <div class="border-t border-white/20 mt-10 pt-6 text-center text-sm text-gray-400 dark:border-red-400">
+      &copy; <span id="year"></span> <strong class="dark:text-white">Tanzina Shipu</strong>. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Year Script -->
+
+</footer>
+
+<!-- ---back to top btn-- -->
+  <button 
+        id="back-to-top"
+        class="hidden fixed bottom-5 right-5 bg-red-400 text-white px-3 py-2 rounded animate-bounce shadow-lg hover:bg-red-600 transition"
+        >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m15 11.25-3-3m0 0-3 3m3-3v7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+  </button>
+
+
+    <script type="module" src="/js/jquery-1.12.4.min.js"></script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/js/slick.min.js"></script>
+    <script type="module" src="/js/mixitup.min.js"></script>
+  </body>
+</html>
